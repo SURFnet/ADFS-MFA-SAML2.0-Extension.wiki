@@ -2,8 +2,8 @@
 Some institutions require more/different algorithms to build a NameID for the AuthnRequest to the SFO gateway. 
 ## Requirements
 1. Assembly loading in the OnAuthenticationPipeLineLoad() method. To avoid assembly loading problems during registration (registration does not call this method).
-2. Initialization with the full adapter set of attributes.
-3. Real call with the the originall identity claim.
+2. Initialization with the full adapter set of attributes. Per adapter instance an instantiation of the NameID builder class (to allow for per instance member variables, although probably not required for most builders).
+3. Real call with the the original identity claim.
 4. Logging through log4net with constructor dependency insertion.
 5. Low level interface to allow for anything.
 6. Base class which already does the AD query and has an abstract method for attribute combination logic.
